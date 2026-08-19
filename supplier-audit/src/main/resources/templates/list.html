@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>제품부적합대책서</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="header-bar">
+    <span class="logo">
+        <span class="logo-icon"></span>
+        <span class="logo-title">랩데이터통합관리</span>
+        <span class="logo-sub">LIMS</span>
+    </span>
+    <nav class="gnb-menu">
+        <a href="#">시험관리</a>
+        <a href="#">품질보증</a>
+        <a href="#">자원관리</a>
+        <a href="#">현황</a>
+    </nav>
+    <div class="header-icons">
+        <span class="profile">👤 생산팀 - 생산팀</span>
+    </div>
+</div>
+<div class="content">
+    <div class="breadcrumb">🏠 Home &gt; 제품부적합대책서</div>
+    <div class="tab">☰ 제품부적합대책서</div>
+    <div class="panel">
+        <div class="title-row">
+            <h1>제품부적합대책서</h1>
+            <div class="button-group">
+                <button type="submit" form="searchForm" class="btn-icon">
+                    <span class="icon-search"></span>검색
+                </button>
+                <button type="button" class="btn-icon">
+                    <span class="icon-plus"></span>추가
+                </button>
+                <button type="button" class="btn-icon">
+                    <span class="icon-excel"></span>엑셀출력
+                </button>
+                <span class="select-label">선택 :</span>
+                <button type="button" class="icon-only" disabled>
+                    <span class="icon-person"></span>
+                </button>
+                <button type="button" class="icon-only">
+                    <span class="icon-doc"></span>
+                </button>
+                <button type="button" class="icon-only">
+                    <span class="icon-list"></span>
+                </button>
+                <button type="button" class="icon-only icon-only-active">
+                    <span class="icon-check"></span>
+                </button>
+            </div>
+        </div>
+        <form id="searchForm" method="get" action="/" class="search-form">
+            <div class="custom-select" data-name="defectSymptom">
+                <input type="hidden" name="defectSymptom" th:value="${defectSymptom}">
+                <button type="button" class="custom-select-toggle">불량현상</button>
+                <div class="custom-select-panel">
+                    <input type="text" class="custom-select-search" placeholder="">
+                    <ul class="custom-select-list">
+                        <li data-value="" class="custom-select-header">불량현상</li>
+                        <li data-value="검수">검수</li>
+                        <li data-value="설비이상">설비이상</li>
+                        <li data-value="원재료">원재료</li>
+                        <li data-value="원재료(기타)이상">원재료(기타)이상</li>
+                        <li data-value="이물질">이물질</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="custom-select" data-name="defectCause">
+                <input type="hidden" name="defectCause" th:value="${defectCause}">
+                <button type="button" class="custom-select-toggle">불량원인</button>
+                <div class="custom-select-panel">
+                    <input type="text" class="custom-select-search" placeholder="">
+                    <ul class="custom-select-list">
+                        <li data-value="" class="custom-select-header">불량원인</li>
+                        <li data-value="검사 누락">검사 누락</li>
+                        <li data-value="공정누락">공정누락</li>
+                        <li data-value="기타">기타</li>
+                        <li data-value="복합적 요인">복합적 요인</li>
+                        <li data-value="설비 고장">설비 고장</li>
+                        <li data-value="설비 오작동">설비 오작동</li>
+                        <li data-value="작업방법 불합리">작업방법 불합리</li>
+                        <li data-value="작업자 교육훈련 미흡">작업자 교육훈련 미흡</li>
+                        <li data-value="작업조건 불합리">작업조건 불합리</li>
+                        <li data-value="작업환경 미흡">작업환경 미흡</li>
+                        <li data-value="표준 미준수">표준 미준수</li>
+                        <li data-value="표준 불합리">표준 불합리</li>
+                    </ul>
+                </div>
+            </div>
+            <input type="text" name="name" th:value="${name}" placeholder="명칭">
+            <select name="dateType">
+                <option value="">날짜선택</option>
+                <option value="createdAt">생성일</option>
+                <option value="updatedAt" selected>수정일</option>
+            </select>
+            <div class="date-field">
+                <input type="text" name="startDate" th:value="${startDate}" placeholder="시작일" readonly>
+                <span class="icon-calendar"></span>
+                <span class="icon-clock"></span>
+            </div>
+            <div class="date-field">
+                <input type="text" name="endDate" th:value="${endDate}" placeholder="종료일" readonly>
+                <span class="icon-calendar"></span>
+                <span class="icon-clock"></span>
+            </div>
+        </form>
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>N</th><th>S</th><th>ID</th><th>진행상태</th><th>명칭</th>
+                    <th>검토결과상세</th><th>불량현상</th><th>발생처</th><th>검토내용</th><th>처리결과</th>
+                    <th>생성자</th><th>생성일</th><th>수정자</th><th>수정일</th>
+                </tr>
+                <tr th:each="item, iter : ${reports}">
+                    <td th:text="${iter.count}"></td>
+                    <td>📄</td>
+                    <td><a th:href="@{'/report/' + ${item.reportSeq}}" th:text="${item.reportId}"></a></td>
+                    <td th:text="${item.status}"></td>
+                    <td th:text="${item.name}"></td>
+                    <td th:text="${item.reviewResultDetail}"></td>
+                    <td th:text="${item.defectSymptom}"></td>
+                    <td th:text="${item.occurrencePlace}"></td>
+                    <td th:text="${item.reviewContent}"></td>
+                    <td th:text="${item.processResult}"></td>
+                    <td th:text="${item.creator}"></td>
+                    <td th:text="${item.createdAt}"></td>
+                    <td th:text="${item.updater}"></td>
+                    <td th:text="${item.updatedAt}"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+    // 커스텀 드롭다운 전부 찾아서 하나씩 초기화
+    var customSelects = document.querySelectorAll('.custom-select');
+    for (var i = 0; i < customSelects.length; i++) {
+        initCustomSelect(customSelects[i]);
+    }
+
+    function initCustomSelect(wrapper) {
+        var hiddenInput = wrapper.querySelector('input[type="hidden"]');
+        var toggleButton = wrapper.querySelector('.custom-select-toggle');
+        var panel = wrapper.querySelector('.custom-select-panel');
+        var searchInput = wrapper.querySelector('.custom-select-search');
+        var listItems = wrapper.querySelectorAll('.custom-select-list li');
+
+        // 버튼 누르면 패널 열고 닫기
+        toggleButton.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var isOpen = panel.style.display === 'block';
+            closeAllPanels();
+            if (!isOpen) {
+                panel.style.display = 'block';
+                searchInput.value = '';
+                filterList('');
+                searchInput.focus();
+            }
+        });
+
+        // 검색창에 타이핑하면 목록 필터링
+        searchInput.addEventListener('input', function () {
+            filterList(searchInput.value);
+        });
+
+        // 목록에서 항목 클릭하면 값 선택
+        for (var j = 0; j < listItems.length; j++) {
+            listItems[j].addEventListener('click', function () {
+                var selectedValue = this.getAttribute('data-value');
+                var selectedText = this.textContent;
+                hiddenInput.value = selectedValue;
+                toggleButton.textContent = selectedText;
+                panel.style.display = 'none';
+            });
+        }
+
+        function filterList(keyword) {
+            for (var k = 0; k < listItems.length; k++) {
+                var itemText = listItems[k].textContent;
+                if (itemText.indexOf(keyword) !== -1) {
+                    listItems[k].style.display = 'block';
+                } else {
+                    listItems[k].style.display = 'none';
+                }
+            }
+        }
+    }
+
+    // 드롭다운 바깥 클릭하면 다 닫기
+    document.addEventListener('click', function () {
+        closeAllPanels();
+    });
+
+    function closeAllPanels() {
+        var panels = document.querySelectorAll('.custom-select-panel');
+        for (var p = 0; p < panels.length; p++) {
+            panels[p].style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
