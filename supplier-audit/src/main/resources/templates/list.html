@@ -12,130 +12,336 @@
         <span class="logo-sub">LIMS</span>
     </span>
     <nav class="gnb-menu">
-        <a href="#">시험관리</a>
-        <a href="#">품질보증</a>
-        <a href="#">자원관리</a>
-        <a href="#">현황</a>
+        <div class="gnb-item">
+            <a href="#">시험관리</a>
+            <div class="gnb-panel">
+                <div class="gnb-panel-content">
+                    <div class="gnb-panel-col">
+                        <h4>📄 시험</h4>
+                        <a href="#">수입검사</a>
+                        <a href="#">공정검사</a>
+                        <a href="#">제품검사</a>
+                        <a href="#">이력확인</a>
+                        <h4>📄 성적서</h4>
+                        <a href="#">출하성적서</a>
+                    </div>
+                    <div class="gnb-panel-col">
+                        <h4>🔍 제품정보</h4>
+                        <a href="#">제품</a>
+                        <a href="#">원료</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="gnb-item">
+            <a href="#">품질보증</a>
+            <div class="gnb-panel">
+                <div class="gnb-panel-title">품질보증</div>
+                <div class="gnb-panel-content">
+
+                    <div class="gnb-panel-col">
+                        <div class="gnb-panel-group">
+                            <h4>📄 부적합관리</h4>
+                            <a href="#">원료부적합대책서</a>
+                            <a href="#">제품부적합대책서</a>
+                        </div>
+                        <div class="gnb-panel-group">
+                            <h4>💻 Audit관리</h4>
+                            <a href="#">공급사 Audit</a>
+                            <a href="#">고객사 Audit</a>
+                        </div>
+                    </div>
+
+                    <div class="gnb-panel-col">
+                        <div class="gnb-panel-group">
+                            <h4>📇 고객관리</h4>
+                            <a href="#">PCN관리</a>
+                            <a href="#">고객요청관리</a>
+                            <a href="#">고객불만관리</a>
+                            <a href="#">변경관리</a>
+                        </div>
+                        <div class="gnb-panel-group">
+                            <h4>📇 내부심사</h4>
+                            <a href="#">내부심사</a>
+                        </div>
+                    </div>
+
+                    <div class="gnb-panel-col">
+                        <div class="gnb-panel-group">
+                            <h4>📊 SPC관리</h4>
+                            <a href="#">SPC(종합)</a>
+                            <a href="#">SPC(관리도)</a>
+                            <a href="#">SPC(공정능력)</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="gnb-item">
+            <a href="#">자원관리</a>
+            <div class="gnb-panel">
+                <div class="gnb-panel-title">자원관리</div>
+                <div class="gnb-panel-content">
+                    <div class="gnb-panel-col">
+                        <h4>📄 시약/소모품 관리</h4>
+                        <a href="#">시약 관리</a>
+                        <a href="#">소모품 관리</a>
+                    </div>
+                    <div class="gnb-panel-col">
+                        <h4>🔧 장비관리</h4>
+                        <a href="#">장비관리</a>
+                        <a href="#">점검이력</a>
+                        <a href="#">분석실PM점검</a>
+                    </div>
+                    <div class="gnb-panel-col">
+                        <h4>📁 문서관리</h4>
+                        <a href="#">기술문서</a>
+                        <a href="#">규격문서</a>
+                    </div>
+                    <div class="gnb-panel-col">
+                        <h4>🏢 LTL</h4>
+                        <a href="#">원료LTL</a>
+                        <a href="#">사업장LTL</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="gnb-item">
+            <a href="#">현황</a>
+            <div class="gnb-panel">
+                <div class="gnb-panel-title">현황</div>
+                <div class="gnb-panel-content">
+                    <div class="gnb-panel-col">
+                        <h4>📋 등록현황</h4>
+                        <a href="#">문서</a>
+                        <a href="#">시험</a>
+                    </div>
+                    <div class="gnb-panel-col">
+                        <h4>📁 일분포현황</h4>
+                        <a href="#">문서-기술문서</a>
+                        <a href="#">문서-규격문서</a>
+                        <a href="#">시험성적서</a>
+                        <a href="#">시험의뢰서</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="gnb-item">
+            <a href="#">관리자</a>
+            <div class="gnb-panel">
+                <div class="gnb-panel-title">관리자</div>
+                <div class="gnb-panel-content">
+                    <div class="gnb-panel-col">
+                        <div class="gnb-panel-group">
+                            <h4>📋 DECS 관리</h4>
+                            <a href="#">원료 DA검사 MASTER</a>
+                            <a href="#">제품 DA검사 MASTER</a>
+                            <a href="#">DA검사 항목</a>
+                            <a href="#">COA성적서 MASTER</a>
+                            <a href="#">MES MASTER</a>
+                            <a href="#">COA성적서 검사항목</a>
+                        </div>
+                        <div class="gnb-panel-group">
+                            <h4>🌐 시스템관리</h4>
+                            <a href="#">사용자설정</a>
+                            <a href="#">사용이력관리</a>
+                            <a href="#">메일테스트</a>
+                        </div>
+                    </div>
+                    <div class="gnb-panel-col">
+                        <div class="gnb-panel-group">
+                            <h4>📁 기준정보관리</h4>
+                            <a href="#">그룹관리</a>
+                            <a href="#">제조사관리</a>
+                            <a href="#">공급사관리</a>
+                            <a href="#">고객관리</a>
+                            <a href="#">업체관리</a>
+                            <a href="#">문서종류관리</a>
+                            <a href="#">LookUp관리</a>
+                            <a href="#">시약명관리</a>
+                        </div>
+                        <div class="gnb-panel-group">
+                            <h4>📷 시험마스터관리</h4>
+                            <a href="#">제품마스터</a>
+                            <a href="#">원료마스터</a>
+                            <a href="#">항목마스터</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </nav>
     <div class="header-icons">
-        <span class="profile">👤 생산팀 - 생산팀</span>
+
+        <div class="header-notif-wrap">
+        <span class="header-icon-btn" onclick="toggleDropdown('notif1')">
+            🔔<span class="notif-badge notif-badge-blue">0</span>
+        </span>
+            <div class="notif-dropdown" id="notif1">
+                <div class="notif-dropdown-title">작업중인시험</div>
+                <div class="notif-dropdown-item"><span>수입검사</span><a href="#" class="notif-more">더 보기→</a></div>
+                <div class="notif-dropdown-item"><span>제품검사</span><a href="#" class="notif-more">더 보기→</a></div>
+            </div>
+        </div>
+
+        <div class="header-notif-wrap">
+        <span class="header-icon-btn" onclick="toggleDropdown('notif2')">
+            🔔<span class="notif-badge notif-badge-green">0</span>
+        </span>
+            <div class="notif-dropdown" id="notif2">
+                <div class="notif-dropdown-title">고객응답대기</div>
+                <div class="notif-dropdown-item"><span>출하성적서</span><a href="#" class="notif-more">더 보기→</a></div>
+            </div>
+        </div>
+
+        <label class="dark-toggle">
+            <input type="checkbox">
+            <span class="dark-toggle-slider"></span>
+            <span>OFF</span>
+        </label>
+
+        <div class="header-notif-wrap">
+            <span class="profile" onclick="toggleDropdown('profileDropdown')">👤 생산팀 - 생산팀 ▾</span>
+            <div class="notif-dropdown" id="profileDropdown">
+                <div class="profile-dropdown-timer">로그아웃까지 77:17</div>
+                <div class="profile-dropdown-item">정보수정</div>
+                <div class="profile-dropdown-item">비밀번호 변경</div>
+                <div class="profile-dropdown-item">시스템 정보</div>
+                <div class="profile-dropdown-item profile-dropdown-logout">Logout</div>
+            </div>
+        </div>
+
     </div>
 </div>
 <div class="content">
     <div class="breadcrumb">🏠 Home &gt; 제품부적합대책서</div>
-    <div class="tab">☰ 제품부적합대책서</div>
-    <div class="panel">
-        <div class="title-row">
-            <h1>제품부적합대책서</h1>
-            <div class="button-group">
-                <button type="submit" form="searchForm" class="btn-icon">
-                    <span class="icon-search"></span>검색
-                </button>
-                <button type="button" class="btn-icon">
-                    <span class="icon-plus"></span>추가
-                </button>
-                <button type="button" class="btn-icon">
-                    <span class="icon-excel"></span>엑셀출력
-                </button>
-                <span class="select-label">선택 :</span>
-                <button type="button" class="icon-only" disabled>
-                    <span class="icon-person"></span>
-                </button>
-                <button type="button" class="icon-only">
-                    <span class="icon-doc"></span>
-                </button>
-                <button type="button" class="icon-only">
-                    <span class="icon-list"></span>
-                </button>
-                <button type="button" class="icon-only icon-only-active">
-                    <span class="icon-check"></span>
-                </button>
-            </div>
+
+    <div class="tab-bar" id="tabBar">
+        <div class="tab active" id="tab-list" onclick="switchTab('list')">
+            <span class="tab-icon icon-tab-list"></span>제품부적합대책서
         </div>
-        <form id="searchForm" method="get" action="/" class="search-form">
-            <div class="custom-select" data-name="defectSymptom">
-                <input type="hidden" name="defectSymptom" th:value="${defectSymptom}">
-                <button type="button" class="custom-select-toggle">불량현상</button>
-                <div class="custom-select-panel">
-                    <input type="text" class="custom-select-search" placeholder="">
-                    <ul class="custom-select-list">
-                        <li data-value="" class="custom-select-header">불량현상</li>
-                        <li data-value="검수">검수</li>
-                        <li data-value="설비이상">설비이상</li>
-                        <li data-value="원재료">원재료</li>
-                        <li data-value="원재료(기타)이상">원재료(기타)이상</li>
-                        <li data-value="이물질">이물질</li>
-                    </ul>
+    </div>
+
+    <div id="tabContentWrapper">
+        <div class="tab-content active" id="content-list">
+            <div class="panel">
+                <div class="title-row">
+                    <h1>제품부적합대책서</h1>
+                    <div class="button-group">
+                        <button type="submit" form="searchForm" class="btn-icon">
+                            <span class="icon-search"></span>검색
+                        </button>
+                        <button type="button" class="btn-icon" onclick="openTab('new', '제품부적합대책서 추가', '/report/new/fragment')">
+                            <span class="icon-plus"></span>추가
+                        </button>
+                        <button type="button" class="btn-icon">
+                            <span class="icon-excel"></span>엑셀출력
+                        </button>
+                        <span class="select-label">선택 :</span>
+                        <button type="button" class="icon-only" disabled>
+                            <span class="icon-person"></span>
+                        </button>
+                        <button type="button" class="icon-only">
+                            <span class="icon-doc"></span>
+                        </button>
+                        <button type="button" class="icon-only">
+                            <span class="icon-list"></span>
+                        </button>
+                        <button type="button" class="icon-only icon-only-active">
+                            <span class="icon-check"></span>
+                        </button>
+                    </div>
+                </div>
+                <form id="searchForm" method="get" action="/" class="search-form">
+                    <div class="custom-select" data-name="defectSymptom">
+                        <input type="hidden" name="defectSymptom" th:value="${defectSymptom}">
+                        <button type="button" class="custom-select-toggle">불량현상</button>
+                        <div class="custom-select-panel">
+                            <input type="text" class="custom-select-search" placeholder="">
+                            <ul class="custom-select-list">
+                                <li data-value="" class="custom-select-header">불량현상</li>
+                                <li data-value="검수">검수</li>
+                                <li data-value="설비이상">설비이상</li>
+                                <li data-value="원재료">원재료</li>
+                                <li data-value="원재료(기타)이상">원재료(기타)이상</li>
+                                <li data-value="이물질">이물질</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="custom-select" data-name="defectCause">
+                        <input type="hidden" name="defectCause" th:value="${defectCause}">
+                        <button type="button" class="custom-select-toggle">불량원인</button>
+                        <div class="custom-select-panel">
+                            <input type="text" class="custom-select-search" placeholder="">
+                            <ul class="custom-select-list">
+                                <li data-value="" class="custom-select-header">불량원인</li>
+                                <li data-value="검사 누락">검사 누락</li>
+                                <li data-value="공정누락">공정누락</li>
+                                <li data-value="기타">기타</li>
+                                <li data-value="복합적 요인">복합적 요인</li>
+                                <li data-value="설비 고장">설비 고장</li>
+                                <li data-value="설비 오작동">설비 오작동</li>
+                                <li data-value="작업방법 불합리">작업방법 불합리</li>
+                                <li data-value="작업자 교육훈련 미흡">작업자 교육훈련 미흡</li>
+                                <li data-value="작업조건 불합리">작업조건 불합리</li>
+                                <li data-value="작업환경 미흡">작업환경 미흡</li>
+                                <li data-value="표준 미준수">표준 미준수</li>
+                                <li data-value="표준 불합리">표준 불합리</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <input type="text" name="name" th:value="${name}" placeholder="명칭">
+                    <select name="dateType">
+                        <option value="">날짜선택</option>
+                        <option value="createdAt">생성일</option>
+                        <option value="updatedAt" selected>수정일</option>
+                    </select>
+                    <div class="date-field">
+                        <input type="text" name="startDate" th:value="${startDate}" placeholder="시작일" readonly>
+                        <span class="icon-calendar"></span>
+                        <span class="icon-clock"></span>
+                    </div>
+                    <div class="date-field">
+                        <input type="text" name="endDate" th:value="${endDate}" placeholder="종료일" readonly>
+                        <span class="icon-calendar"></span>
+                        <span class="icon-clock"></span>
+                    </div>
+                </form>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>N</th><th>S</th><th>ID</th><th>진행상태</th><th>명칭</th>
+                            <th>검토결과상세</th><th>불량현상</th><th>발생처</th><th>검토내용</th><th>처리결과</th>
+                            <th>생성자</th><th>생성일</th><th>수정자</th><th>수정일</th>
+                        </tr>
+                        <tr th:each="item, iter : ${reports}">
+                            <td th:text="${iter.count}"></td>
+                            <td>📄</td>
+                            <td>
+                                <a href="#" class="detail-link"
+                                   th:attr="data-report-seq=${item.reportSeq}, data-report-name=${item.name}"
+                                   th:text="${item.reportId}"></a>
+                            </td>
+                            <td th:text="${item.status}"></td>
+                            <td th:text="${item.name}"></td>
+                            <td th:text="${item.reviewResultDetail}"></td>
+                            <td th:text="${item.defectSymptom}"></td>
+                            <td th:text="${item.occurrencePlace}"></td>
+                            <td th:text="${item.reviewContent}"></td>
+                            <td th:text="${item.processResult}"></td>
+                            <td th:text="${item.creator}"></td>
+                            <td th:text="${item.createdAt}"></td>
+                            <td th:text="${item.updater}"></td>
+                            <td th:text="${item.updatedAt}"></td>
+                        </tr>
+                    </table>
                 </div>
             </div>
-            <div class="custom-select" data-name="defectCause">
-                <input type="hidden" name="defectCause" th:value="${defectCause}">
-                <button type="button" class="custom-select-toggle">불량원인</button>
-                <div class="custom-select-panel">
-                    <input type="text" class="custom-select-search" placeholder="">
-                    <ul class="custom-select-list">
-                        <li data-value="" class="custom-select-header">불량원인</li>
-                        <li data-value="검사 누락">검사 누락</li>
-                        <li data-value="공정누락">공정누락</li>
-                        <li data-value="기타">기타</li>
-                        <li data-value="복합적 요인">복합적 요인</li>
-                        <li data-value="설비 고장">설비 고장</li>
-                        <li data-value="설비 오작동">설비 오작동</li>
-                        <li data-value="작업방법 불합리">작업방법 불합리</li>
-                        <li data-value="작업자 교육훈련 미흡">작업자 교육훈련 미흡</li>
-                        <li data-value="작업조건 불합리">작업조건 불합리</li>
-                        <li data-value="작업환경 미흡">작업환경 미흡</li>
-                        <li data-value="표준 미준수">표준 미준수</li>
-                        <li data-value="표준 불합리">표준 불합리</li>
-                    </ul>
-                </div>
-            </div>
-            <input type="text" name="name" th:value="${name}" placeholder="명칭">
-            <select name="dateType">
-                <option value="">날짜선택</option>
-                <option value="createdAt">생성일</option>
-                <option value="updatedAt" selected>수정일</option>
-            </select>
-            <div class="date-field">
-                <input type="text" name="startDate" th:value="${startDate}" placeholder="시작일" readonly>
-                <span class="icon-calendar"></span>
-                <span class="icon-clock"></span>
-            </div>
-            <div class="date-field">
-                <input type="text" name="endDate" th:value="${endDate}" placeholder="종료일" readonly>
-                <span class="icon-calendar"></span>
-                <span class="icon-clock"></span>
-            </div>
-        </form>
-        <div class="table-wrapper">
-            <table>
-                <tr>
-                    <th>N</th><th>S</th><th>ID</th><th>진행상태</th><th>명칭</th>
-                    <th>검토결과상세</th><th>불량현상</th><th>발생처</th><th>검토내용</th><th>처리결과</th>
-                    <th>생성자</th><th>생성일</th><th>수정자</th><th>수정일</th>
-                </tr>
-                <tr th:each="item, iter : ${reports}">
-                    <td th:text="${iter.count}"></td>
-                    <td>📄</td>
-                    <td><a th:href="@{'/report/' + ${item.reportSeq}}" th:text="${item.reportId}"></a></td>
-                    <td th:text="${item.status}"></td>
-                    <td th:text="${item.name}"></td>
-                    <td th:text="${item.reviewResultDetail}"></td>
-                    <td th:text="${item.defectSymptom}"></td>
-                    <td th:text="${item.occurrencePlace}"></td>
-                    <td th:text="${item.reviewContent}"></td>
-                    <td th:text="${item.processResult}"></td>
-                    <td th:text="${item.creator}"></td>
-                    <td th:text="${item.createdAt}"></td>
-                    <td th:text="${item.updater}"></td>
-                    <td th:text="${item.updatedAt}"></td>
-                </tr>
-            </table>
         </div>
     </div>
 </div>
 <script>
-    // 커스텀 드롭다운 전부 찾아서 하나씩 초기화
     var customSelects = document.querySelectorAll('.custom-select');
     for (var i = 0; i < customSelects.length; i++) {
         initCustomSelect(customSelects[i]);
@@ -148,7 +354,6 @@
         var searchInput = wrapper.querySelector('.custom-select-search');
         var listItems = wrapper.querySelectorAll('.custom-select-list li');
 
-        // 버튼 누르면 패널 열고 닫기
         toggleButton.addEventListener('click', function (event) {
             event.stopPropagation();
             var isOpen = panel.style.display === 'block';
@@ -161,12 +366,10 @@
             }
         });
 
-        // 검색창에 타이핑하면 목록 필터링
         searchInput.addEventListener('input', function () {
             filterList(searchInput.value);
         });
 
-        // 목록에서 항목 클릭하면 값 선택
         for (var j = 0; j < listItems.length; j++) {
             listItems[j].addEventListener('click', function () {
                 var selectedValue = this.getAttribute('data-value');
@@ -189,7 +392,6 @@
         }
     }
 
-    // 드롭다운 바깥 클릭하면 다 닫기
     document.addEventListener('click', function () {
         closeAllPanels();
     });
@@ -200,6 +402,178 @@
             panels[p].style.display = 'none';
         }
     }
+
+    function openTab(tabId, title, url) {
+        var existingTab = document.getElementById('tab-' + tabId);
+        if (existingTab) {
+            switchTab(tabId);
+            return;
+        }
+
+        var tabButton = document.createElement('div');
+        tabButton.className = 'tab';
+        tabButton.id = 'tab-' + tabId;
+        tabButton.innerHTML = '<span class="tab-icon icon-tab-link"></span>' + title + ' <span class="tab-close">×</span>';
+        tabButton.addEventListener('click', function (event) {
+            if (event.target.className === 'tab-close') {
+                closeTab(tabId);
+            } else {
+                switchTab(tabId);
+            }
+        });
+        document.getElementById('tabBar').appendChild(tabButton);
+
+        var tabContent = document.createElement('div');
+        tabContent.className = 'tab-content';
+        tabContent.id = 'content-' + tabId;
+        tabContent.innerHTML = '불러오는 중...';
+        document.getElementById('tabContentWrapper').appendChild(tabContent);
+
+        fetch(url)
+            .then(function (response) {
+                return response.text();
+            })
+            .then(function (html) {
+                tabContent.innerHTML = html;
+            });
+
+        switchTab(tabId);
+    }
+
+    function switchTab(tabId) {
+        var allTabs = document.getElementsByClassName('tab');
+        for (var i = 0; i < allTabs.length; i++) {
+            allTabs[i].classList.remove('active');
+        }
+        var allContents = document.getElementsByClassName('tab-content');
+        for (var i = 0; i < allContents.length; i++) {
+            allContents[i].classList.remove('active');
+        }
+
+        document.getElementById('tab-' + tabId).classList.add('active');
+        document.getElementById('content-' + tabId).classList.add('active');
+    }
+
+    function closeTab(tabId) {
+        var tabButton = document.getElementById('tab-' + tabId);
+        var tabContent = document.getElementById('content-' + tabId);
+        var wasActive = tabButton.classList.contains('active');
+
+        tabButton.remove();
+        tabContent.remove();
+
+        if (wasActive) {
+            switchTab('list');
+        }
+    }
+
+    var detailLinks = document.getElementsByClassName('detail-link');
+    for (var i = 0; i < detailLinks.length; i++) {
+        detailLinks[i].addEventListener('click', function (event) {
+            event.preventDefault();
+            var reportSeq = event.target.getAttribute('data-report-seq');
+            var reportName = event.target.getAttribute('data-report-name');
+            openTab(reportSeq, reportName, '/report/' + reportSeq + '/fragment');
+        });
+    }
+    function openItemModal() {
+        document.getElementById('itemModalOverlay').style.display = 'flex';
+    }
+
+    function closeItemModal(event) {
+        document.getElementById('itemModalOverlay').style.display = 'none';
+    }
+    function openVendorModal() {
+        document.getElementById('vendorModalOverlay').style.display = 'flex';
+    }
+
+    function closeVendorModal(event) {
+        document.getElementById('vendorModalOverlay').style.display = 'none';
+    }
+    function openCustomerModal() {
+        document.getElementById('customerModalOverlay').style.display = 'flex';
+    }
+
+    function closeCustomerModal(event) {
+        document.getElementById('customerModalOverlay').style.display = 'none';
+    }
+    var gnbLinks = document.querySelectorAll('.gnb-item > a');
+    for (var g = 0; g < gnbLinks.length; g++) {
+        gnbLinks[g].addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            var panel = this.parentElement.querySelector('.gnb-panel');
+            var isOpen = panel.classList.contains('open');
+            var allPanels = document.querySelectorAll('.gnb-panel.open');
+            for (var p = 0; p < allPanels.length; p++) {
+                allPanels[p].classList.remove('open');
+            }
+            if (!isOpen) {
+                panel.classList.add('open');
+            }
+        });
+    }
+
+    var gnbPanels = document.querySelectorAll('.gnb-panel');
+    for (var q = 0; q < gnbPanels.length; q++) {
+        gnbPanels[q].addEventListener('click', function (event) {
+            event.stopPropagation();
+        });
+    }
+
+    document.addEventListener('click', function () {
+        var openPanels = document.querySelectorAll('.gnb-panel.open');
+        for (var r = 0; r < openPanels.length; r++) {
+            openPanels[r].classList.remove('open');
+        }
+    });
+    document.addEventListener('mousedown', function (event) {
+        if (!event.target.classList.contains('sidebar-resize-x')) return;
+
+        var handle = event.target;
+        var sidebar = handle.previousElementSibling;
+        if (!sidebar || !sidebar.classList.contains('detail-sidebar')) return;
+
+        var startX = event.clientX;
+        var startWidth = sidebar.offsetWidth;
+        handle.classList.add('dragging');
+        document.body.style.userSelect = 'none';
+
+        function onMouseMove(e) {
+            var newWidth = startWidth + (e.clientX - startX);
+            if (newWidth < 150) newWidth = 150;
+            if (newWidth > 500) newWidth = 500;
+            sidebar.style.width = newWidth + 'px';
+        }
+
+        function onMouseUp() {
+            handle.classList.remove('dragging');
+            document.body.style.userSelect = '';
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+    });
+    function toggleDropdown(id) {
+        var target = document.getElementById(id);
+        var isOpen = target.classList.contains('open');
+        document.querySelectorAll('.notif-dropdown').forEach(function (el) {
+            el.classList.remove('open');
+        });
+        if (!isOpen) {
+            target.classList.add('open');
+        }
+    }
+
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.header-notif-wrap')) {
+            document.querySelectorAll('.notif-dropdown').forEach(function (el) {
+                el.classList.remove('open');
+            });
+        }
+    });
 </script>
 </body>
 </html>
