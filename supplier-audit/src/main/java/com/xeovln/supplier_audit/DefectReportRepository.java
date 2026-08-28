@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface DefectReportRepository extends JpaRepository<DefectReport, Long> {
 
+    // ":param IS NULL OR ..." 패턴: 파라미터가 null이면 그 조건은 무시되고 전체 통과 (선택적 검색 필터)
     @Query("SELECT r FROM DefectReport r WHERE " +
             "(:defectSymptom IS NULL OR r.defectSymptom = :defectSymptom) AND " +
             "(:defectCause IS NULL OR r.defectCause = :defectCause) AND " +
