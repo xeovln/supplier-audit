@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 추가/상세정보 화면이 이 파일 하나를 공유함. isNew로 두 화면 차이를 분기 처리. -->
+<!-- report-form-root: 탭 여러 개 열렸을 때 id 중복으로 다른 탭이 건드려지는 거 막으려고 범위 지정용 -->
+<div th:fragment="formContent" class="report-form-root">
+
+    <div class="detail-title-row" th:if="${!isNew}">
+        <h1>제품부적합대책서</h1>
+        <div class="form-toolbar">
+            <span class="toolbar-label">ℹ️ 상세정보</span>
+            <!-- select/checkbox는 readonly가 안 먹혀서 locked 클래스(pointer-events:none)로 따로 잠금 처리 -->
+            <span id="viewModeButtons">
+                <button type="button" class="btn-icon" onclick="var root=this.closest('.report-form-root'); root.querySelectorAll('[name]').forEach(function(el){ if(el.tagName==='SELECT'||el.type==='checkbox'){ el.classList.toggle('locked'); } else { el.readOnly=!el.readOnly; } }); root.querySelector('#viewModeButtons').style.display='none'; root.querySelector('#editModeButtons').style.display='inline';">✏️ 수정</button>
+                <button type="button" class="btn-icon" onclick="if(confirm('정말 삭제하시겠습니까?')){this.closest('.report-form-root').querySelector('#deleteForm').submit();}">🗑️ 삭제</button>
+                <button type="button" class="btn-icon">🔄 새로고침</button>
+            </span>
+            <span id="editModeButtons" style="display:none;">
+                <button type="button" class="btn-icon btn-save" onclick="var root=this.closest('.report-form-root'); root.querySelectorAll('[name]').forEach(function(el){ if(el.tagName==='SELECT'||el.type==='checkbox'){ el.classList.toggle('locked'); } else { el.readOnly=!el.readOnly; } }); root.querySelector('#viewModeButtons').style.display='inline'; root.querySelector('#editModeButtons').style.display='none';">💾 Save</button>
+                <button type="button" class="btn-icon btn-cancel" onclick="var root=this.closest('.report-form-root'); root.querySelectorAll('[name]').forEach(function(el){ if(el.tagName==='SELECT'||el.type==='checkbox'){ el.classList.toggle('locked'); } else { el.readOnly=!el.readOnly; } }); root.querySelector('#viewModeButtons').style.display='inline'; root.querySelector('#editModeButtons').style.display='none';">❌ Cancel</button>
+            </span>
+        </div>
+        <!-- 화면엔 안 보이는 폼 — 삭제 확인창에서 예 누르면 JS가 이 폼을 강제로 제출시킴 -->
+        <form id="deleteForm" th:action="@{/report/{seq}/delete(seq=${report.reportSeq})}" method="post" style="display:none;"></form>
+    </div>
+
+    <div class="detail-layout">
+
+        <div class="detail-sidebar" th:if="${!isNew}">
+            <div class="sidebar-box tree-box">
+                <div class="sidebar-title">
+                    <span class="tab-icon icon-tab-link"></span>Tree 정보
+                    <span class="sidebar-icon-group">
+                        <span class="sidebar-icon-btn" title="필터">🔻</span>
+                        <span class="sidebar-icon-btn" title="정렬">🔃</span>
+                        <span class="sidebar-icon-btn" title="새로고침">🔄</span>
+                    </span>
+                </div>
+                <div class="sidebar-tree-item selected" th:text="${report.name} + ' ' + ${report.reportId}"></div>
+            </div>
+
+            <div class="sidebar-resize-handle"></div>
+
+            <div class="sidebar-box">
+                <div class="sidebar-title">
+                    <span class="tab-icon-emoji">✏️</span>연결정보
+                    <span class="sidebar-icon-group">
+                        <span class="sidebar-icon-btn" title="설정">⚙️</span>
+                        <span class="sidebar-icon-btn" title="새로고침">🔄</span>
+                        <span class="sidebar-icon-btn" title="접기">▲</span>
+                        <span class="sidebar-icon-btn" title="닫기">✕</span>
+                    </span>
+                </div>
+                <div class="sidebar-link-item selected">📋 상세정보</div>
+                <div class="sidebar-link-item">👤 제품검사</div>
+            </div>
+        </div>
+
+        <div class="sidebar-resize-x"></div>
+
+        <div class="detail-main">
+
+            <!-- form 태그 밖에 있어도 form="reportForm" 속성으로 그 폼을 제출함(HTML5) -->
+            <div class="form-toolbar" th:if="${isNew}">
+                <button type="submit" form="reportForm" class="btn-icon">저장</button>
+                <button type="button" class="btn-icon" onclick="location.reload()">취소</button>
+            </div>
+
+            <!-- form id: 상세정보 탭끼리 안 겹치게 reportSeq를 붙여서 구분 (추가 화면은 탭이 하나뿐이라 고정값 사용) -->
+            <form th:object="${report}" th:id="${isNew} ? 'reportForm' : 'reportForm-' + ${report.reportSeq}" th:action="@{/report/save}" method="post">
+                <!-- th:readonly="${!isNew}": 상세정보 화면은 기본 잠금, 수정 버튼 눌러야 JS로 풀림 -->
+                <div class="section-title">일반정보<span class="required-note">* 필수 입력</span></div>
+                <table class="form-table">
+                    <tr><th>명칭</th><td colspan="3"><input type="text" th:field="*{name}" th:readonly="${!isNew}"></td></tr>
+                    <tr>
+                        <th><span class="required-mark">*</span>ID</th>
+                        <td><input type="text" th:field="*{reportId}" th:readonly="${!isNew}"></td>
+                        <th>상태</th>
+                        <td>
+                            <select th:field="*{status}" th:class="${!isNew} ? 'locked' : ''">
+                                <option value="통보검토">통보검토</option>
+                                <option value="통보승인">통보승인</option>
+                                <option value="대책검토">대책검토</option>
+                                <option value="대책승인">대책승인</option>
+                                <option value="처리결과검토">처리결과검토</option>
+                                <option value="처리결과승인">처리결과승인</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>제품코드</th>
+                        <td class="has-search">
+                            <input type="text" th:field="*{productCode}" th:readonly="${!isNew}">
+                            <span class="icon-search-inline clickable" onclick="openItemModal()"></span>
+                        </td>
+                        <th>제품명</th><td><input type="text" th:field="*{productName}" th:readonly="${!isNew}"></td>
+                    </tr>
+                    <tr>
+                        <th>제품구분</th>
+                        <td><select th:field="*{productType}" th:class="${!isNew} ? 'locked' : ''"><option value="">선택</option><option value="원료">원료</option><option value="제품">제품</option></select></td>
+                        <th>Grade</th><td><input type="text" th:field="*{grade}" th:readonly="${!isNew}"></td>
+                    </tr>
+                    <tr>
+                        <th>공정</th>
+                        <td>
+                            <select th:field="*{process}" th:class="${!isNew} ? 'locked' : ''">
+                                <option value="">선택</option>
+                                <option value="수입검사">수입검사</option>
+                                <option value="제품검사-U1">제품검사-U1</option>
+                                <option value="제품검사-U2">제품검사-U2</option>
+                                <option value="제품검사-과수">제품검사-과수</option>
+                                <option value="제품검사-초산">제품검사-초산</option>
+                                <option value="공정검사">공정검사</option>
+                            </select>
+                        </td>
+                        <th>LOT No.</th><td><input type="text" th:field="*{lotNo}" th:readonly="${!isNew}"></td>
+                    </tr>
+                    <tr>
+                        <th>공급사</th>
+                        <td class="has-search">
+                            <input type="text" th:field="*{supplier}" th:readonly="${!isNew}">
+                            <span class="icon-search-inline clickable" onclick="openVendorModal()"></span>
+                        </td>
+                        <th>공급사 LOT No.</th><td><input type="text" th:field="*{supplierLotNo}" th:readonly="${!isNew}"></td>
+                    </tr>
+                    <tr>
+                        <th>고객명</th>
+                        <td class="has-search">
+                            <input type="text" th:field="*{customerName}" th:readonly="${!isNew}">
+                            <span class="icon-search-inline clickable" onclick="openCustomerModal()"></span>
+                        </td>
+                        <th>보안</th><td><input type="checkbox" th:field="*{secure}" th:class="${!isNew} ? 'locked' : ''"></td>
+                    </tr>
+                </table>
+
+                <div class="section-title">품질통보</div>
+                <table class="form-table">
+                    <tr>
+                        <th>불량현상</th>
+                        <td><select th:field="*{defectSymptom}" th:class="${!isNew} ? 'locked' : ''"><option value="">선택</option><option value="검수">검수</option><option value="설비이상">설비이상</option><option value="원재료">원재료</option><option value="원재료(기타)이상">원재료(기타)이상</option><option value="이물질">이물질</option></select></td>
+                        <th>발생처</th>
+                        <td><select th:field="*{occurrencePlace}" th:class="${!isNew} ? 'locked' : ''"><option value="">선택</option><option value="Default">Default</option></select></td>
+                    </tr>
+                    <tr><th><span class="required-mark">*</span>불량내용상세</th><td colspan="3"><textarea th:field="*{defectDetail}" th:readonly="${!isNew}"></textarea></td></tr>
+                </table>
+
+                <div th:if="${!isNew}">
+                    <div class="section-title">개선대책<span class="required-note">* 필수 입력</span></div>
+                    <table class="form-table">
+                        <tr>
+                            <th>불량원인</th>
+                            <td><select th:field="*{defectCause}" th:class="${!isNew} ? 'locked' : ''"><option value="">선택</option><option value="검사 누락">검사 누락</option><option value="공정누락">공정누락</option><option value="기타">기타</option><option value="설비 고장">설비 고장</option><option value="표준 미준수">표준 미준수</option></select></td>
+                            <th>처리결과</th>
+                            <td><select th:field="*{processResult}" th:class="${!isNew} ? 'locked' : ''"><option value="">선택</option><option value="폐기">폐기</option><option value="재작업">재작업</option><option value="특채">특채</option><option value="반품">반품</option></select></td>
+                        </tr>
+                        <tr><th>검토내용</th><td colspan="3"><textarea th:field="*{reviewContent}" th:readonly="${!isNew}"></textarea></td></tr>
+                        <tr><th>검토결과</th><td colspan="3"><textarea th:field="*{reviewResultDetail}" th:readonly="${!isNew}"></textarea></td></tr>
+                    </table>
+
+                    <div class="section-title">귀책담당자</div>
+                    <div class="inline-search-bar">
+                        <span class="toolbar-label">담당자</span>
+                        <input type="text">
+                        <button type="button" class="btn-icon"><span class="icon-search"></span>검색</button>
+                        <button type="button" class="btn-icon"><span class="icon-plus"></span>추가</button>
+                        <button type="button" class="btn-icon"><span class="icon-refresh"></span>새로고침</button>
+                    </div>
+                    <table class="modal-table">
+                        <tr><th>No</th><th>ID</th><th>담당자</th><th>부서</th></tr>
+                        <tr onclick="this.classList.toggle('row-selected')">
+                            <td>1</td>
+                            <td>kylee</td>
+                            <td>이건명</td>
+                            <td>생산팀</td>
+                        </tr>
+                    </table>
+                    <div class="modal-table-body" style="height: 60px;"></div>
+                </div>
+
+                <div class="section-title">파일정보</div>
+                <table class="form-table">
+                    <tr>
+                        <th>파일업로드</th>
+                        <td colspan="3" class="file-upload-row">
+                            <input type="file" id="fileUploadInput">
+                            <span class="file-drop-hint">customDropFilesHere</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>파일명</th>
+                        <td colspan="3" class="file-name-row">
+                            <span class="file-name-text">26-1.부적합품발생통보및회신요청서(양식 UD430-01).xls</span>
+                            <span class="icon-download"></span>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- null이면 #temporals.format에서 에러나서 null 체크 후 포맷 -->
+                <div class="section-title">시스템정보</div>
+                <table class="form-table">
+                    <tr>
+                        <th>수정자</th>
+                        <td class="has-search"><input type="text" th:value="${report.updater}" readonly><span class="icon-search-inline"></span></td>
+                        <th>수정일자</th>
+                        <td><input type="text" th:value="${report.updatedAt != null} ? ${#temporals.format(report.updatedAt, 'yyyy-MM-dd')} : ''" readonly><span class="icon-calendar-info"></span></td>
+                    </tr>
+                    <tr>
+                        <th>생성자</th>
+                        <td class="has-search"><input type="text" th:value="${report.creator}" readonly><span class="icon-search-inline"></span></td>
+                        <th>생성일자</th>
+                        <td><input type="text" th:value="${report.createdAt != null} ? ${#temporals.format(report.createdAt, 'yyyy-MM-dd')} : ''" readonly><span class="icon-calendar-info"></span></td>
+                    </tr>
+                </table>
+            </form>
+
+            <div class="modal-overlay" id="itemModalOverlay" onclick="closeItemModal(event)">
+                <div class="modal-box" onclick="event.stopPropagation()">
+                    <div class="modal-header"><span>Item</span><span class="modal-close" onclick="closeItemModal()">×</span></div>
+                    <div class="modal-search-bar">
+                        <input type="text" placeholder="품번">
+                        <input type="text" placeholder="품명">
+                        <button type="button" class="btn-icon"><span class="icon-search"></span>검색</button>
+                        <button type="button" class="btn-icon"><span class="icon-plus"></span>추가</button>
+                    </div>
+                    <table class="modal-table"><tr><th>No</th><th>S</th><th>품번</th><th>품명</th><th>포장용량</th></tr></table>
+                    <div class="modal-table-body"></div>
+                    <div class="modal-footer"><span>0 items per page</span><span class="modal-empty-text">No items to display</span></div>
+                </div>
+            </div>
+
+            <div class="modal-overlay" id="vendorModalOverlay" onclick="closeVendorModal(event)">
+                <div class="modal-box" onclick="event.stopPropagation()">
+                    <div class="modal-header"><span>Vendor</span><span class="modal-close" onclick="closeVendorModal()">×</span></div>
+                    <div class="modal-search-bar">
+                        <input type="text" placeholder="ID">
+                        <input type="text" placeholder="명칭">
+                        <button type="button" class="btn-icon"><span class="icon-search"></span>검색</button>
+                        <button type="button" class="btn-icon"><span class="icon-plus"></span>추가</button>
+                    </div>
+                    <table class="modal-table"><tr><th>No</th><th>ID</th><th>명칭</th></tr></table>
+                    <div class="modal-table-body"></div>
+                    <div class="modal-footer"><span>0 items per page</span><span class="modal-empty-text">No items to display</span></div>
+                </div>
+            </div>
+
+            <div class="modal-overlay" id="customerModalOverlay" onclick="closeCustomerModal(event)">
+                <div class="modal-box modal-box-wide" onclick="event.stopPropagation()">
+                    <div class="modal-header"><span>Customer</span><span class="modal-close" onclick="closeCustomerModal()">×</span></div>
+                    <div class="modal-search-bar">
+                        <input type="text" placeholder="ID">
+                        <input type="text" placeholder="고객코드">
+                        <input type="text" placeholder="고객명">
+                        <button type="button" class="btn-icon"><span class="icon-search"></span>검색</button>
+                    </div>
+                    <table class="modal-table"><tr><th>N</th><th>C</th><th>S</th><th>ID</th><th>고객코드</th><th>고객명</th><th>생성자</th><th>생성일</th></tr></table>
+                    <div class="modal-table-body"></div>
+                    <div class="modal-footer"><span>0 items per page</span><span class="modal-empty-text">No items to display</span></div>
+                </div>
+            </div>
+
+        </div><!-- detail-main 끝 -->
+
+    </div><!-- detail-layout 끝 -->
+
+</div>
+
+</body>
+</html>
